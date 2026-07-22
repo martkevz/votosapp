@@ -1,17 +1,9 @@
 import './App.css'
 import BackgroundGlow from './shared/components/BackgroundGlow' 
+import AppRouter from './routes/AppRouter';
 
 function App() {
-
-  return (
-    <>
-      <BackgroundGlow />
-
-      <h1 className="pt-40 text-center text-5xl font-bold text-[var(--gold)]">
-        Reina de la Escuela 2026
-      </h1>
-    </>
-  );
+  return <AppRouter />;
 }
 
 export default App;
