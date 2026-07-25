@@ -1,6 +1,6 @@
 import { Outlet } from "react-router-dom";
 import BackgroundGlow from "../shared/components/BackgroundGlow";
-import Navbar from "../shared/components/Navbar";
+import Navbar from "../shared/components/NavBar";
 
 const AdminLayout = () => {
     return (
