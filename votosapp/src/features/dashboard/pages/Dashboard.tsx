@@ -1,11 +1,93 @@
+import { useState } from "react";
+
+import PageContainer from "../../../shared/components/PageContainer";
+
+import DashboardHeader from "../components/DashboardHeader";
+import StatsCard from "../components/StatsCard";
+import CreateParticipantModal from "../components/CreateParticipantModal";
+import ParticipantCard from "../components/ParticipantCard";
+import EditParticipantModal from "../components/EditParticipantModal";
+import ParticipantsSection from "../components/ParticipantsSection";
+
+
+import { participants } from "../../../data/participants";
+import type { Participant } from "../../../types/Participant";
+
 const Dashboard = () => {
+
+    // Estado del modal
+    const [isModalOpen, setIsModalOpen] = useState(false);
+
+    const [selectedParticipant, setSelectedParticipant] = useState<Participant | null>(null);
+    const [isEditOpen, setIsEditOpen] = useState(false);
+
+    const [isVoteOpen, setIsVoteOpen] = useState(false);
+
+    const [voteMode, setVoteMode] = useState<"add" | "remove">("add");
+
+    const handleEditParticipant  = (participant: Participant) => {
+        setSelectedParticipant(participant);
+        setIsEditOpen(true);
+    };
+
+    const handleVote = (
+        participant: Participant,
+        mode: "add" | "remove"
+    ) => {
+        setSelectedParticipant(participant);
+        setVoteMode(mode);
+        setIsVoteOpen(true);
+    };
+
     return (
-        <div>
-        <h2 className="text-3xl font-bold text-[var(--gold)]">
-            Panel Principal
-        </h2>
-        </div>
+
+        <PageContainer>
+
+            <DashboardHeader
+                onCreateParticipant={() => setIsModalOpen(true)}
+            />
+
+            <section className="mb-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+
+                <StatsCard
+                    icon="🗳️"
+                    title="Total de votos"
+                    value="245"
+                />
+
+                <StatsCard
+                    icon="💰"
+                    title="Total recaudado"
+                    value="$122.50"
+                />
+
+            </section>
+
+            <CreateParticipantModal
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+            />
+
+            <EditParticipantModal
+                isOpen={isEditOpen}
+                onClose={() => setIsEditOpen(false)}
+                participant={selectedParticipant}
+            />
+            
+            <ParticipantsSection
+                participants={participants}
+
+                onEditParticipant={handleEditParticipant}
+
+                onAddVote={(participant) => handleVote(participant, "add")}
+
+                onRemoveVote={(participant) => handleVote(participant, "remove")}
+            />
+
+        </PageContainer>
+
     );
+
 };
 
 export default Dashboard;
