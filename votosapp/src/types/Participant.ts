@@ -1,7 +1,11 @@
+import type { Grade } from "../shared/constants/Grade";
+
 export interface Participant {
-    id: number;
-    name: string;
-    grade: string;
-    votes: number;
-    amount: number;
+    id: string;
+    full_name: string;
+    grade: Grade;
+    active: boolean;
+    total_votes: number;
+    total_amount: number;
+    created_at: string;
 }

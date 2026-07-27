@@ -5,13 +5,13 @@ import Navbar from "../shared/components/NavBar";
 const AdminLayout = () => {
     return (
         <>
-        <BackgroundGlow />
+            <BackgroundGlow />
 
-        <main className="relative min-h-screen px-6 py-10">
-            <Navbar />
-            <Outlet />
+            <main className="relative min-h-screen px-6 py-10">
+                <Navbar />
+                <Outlet />
 
-        </main>
+            </main>
         </>
     );
 };
