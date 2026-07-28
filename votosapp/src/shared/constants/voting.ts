@@ -1,0 +1,1 @@
+export const DEFAULT_VOTE_PRICE = 0.05;

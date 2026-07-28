@@ -19,7 +19,7 @@ const EditParticipantModal = ({
 
         <Modal
             title="Editar participante"
-            subtitle={participant?.name}
+            subtitle={participant?.full_name}
             isOpen={isOpen}
             onClose={onClose}
         >

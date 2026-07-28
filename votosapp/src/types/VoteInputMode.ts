@@ -1,0 +1,1 @@
+export type VoteInputMode = "votes" | "money";

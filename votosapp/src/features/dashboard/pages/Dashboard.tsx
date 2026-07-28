@@ -5,13 +5,13 @@ import PageContainer from "../../../shared/components/PageContainer";
 import DashboardHeader from "../components/DashboardHeader";
 import StatsCard from "../components/StatsCard";
 import CreateParticipantModal from "../components/CreateParticipantModal";
-import ParticipantCard from "../components/ParticipantCard";
 import EditParticipantModal from "../components/EditParticipantModal";
 import ParticipantsSection from "../components/ParticipantsSection";
-
+import VoteModal from "../components/VoteModal";
 
 import { participants } from "../../../data/participants";
 import type { Participant } from "../../../types/Participant";
+import type { MovementType } from "../../../shared/constants/MovementType";
 
 const Dashboard = () => {
 
@@ -23,7 +23,7 @@ const Dashboard = () => {
 
     const [isVoteOpen, setIsVoteOpen] = useState(false);
 
-    const [voteMode, setVoteMode] = useState<"add" | "remove">("add");
+    const [voteMode, setVoteMode] = useState<MovementType>("ADD");
 
     const handleEditParticipant  = (participant: Participant) => {
         setSelectedParticipant(participant);
@@ -32,7 +32,7 @@ const Dashboard = () => {
 
     const handleVote = (
         participant: Participant,
-        mode: "add" | "remove"
+        mode: MovementType
     ) => {
         setSelectedParticipant(participant);
         setVoteMode(mode);
@@ -73,15 +73,22 @@ const Dashboard = () => {
                 onClose={() => setIsEditOpen(false)}
                 participant={selectedParticipant}
             />
+
+            <VoteModal
+                isOpen={isVoteOpen}
+                onClose={() => setIsVoteOpen(false)}
+                participant={selectedParticipant}
+                mode={voteMode}
+            />
             
             <ParticipantsSection
                 participants={participants}
 
                 onEditParticipant={handleEditParticipant}
 
-                onAddVote={(participant) => handleVote(participant, "add")}
+                onAddVote={(participant) => handleVote(participant, "ADD")}
 
-                onRemoveVote={(participant) => handleVote(participant, "remove")}
+                onRemoveVote={(participant) => handleVote(participant, "SUBTRACT")}
             />
 
         </PageContainer>
