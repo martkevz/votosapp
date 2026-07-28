@@ -6,7 +6,7 @@ const Navbar = () => {
 
         <h1
             className="mb-8 text-center text-5xl font-extrabold tracking-tight text-[var(--gold)]">
-            Reina de la Escuela 2026
+            Reina y Rey de la Escuela 2026
         </h1>
 
         <nav

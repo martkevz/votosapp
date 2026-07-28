@@ -1,26 +1,18 @@
+import type { Participant } from "../../../types/Participant";
 import ParticipantActions from "./ParticipantActions";
+import { Vote, BadgeDollarSign,} from "lucide-react";
 
-import {
-    Vote,
-    BadgeDollarSign,
-} from "lucide-react";
-
-interface ParticipantCardProps {
-    name: string;
-    grade: string;
-    votes: number;
-    amount: number;
-
+interface ParticipantCardProps extends Participant {
     onEdit?: () => void;
     onAddVote?: () => void;
     onRemoveVote?: () => void;
 }
 
 const ParticipantCard = ({
-    name,
+    full_name,
     grade,
-    votes,
-    amount,
+    total_votes,
+    total_amount,
     onEdit,
     onAddVote,
     onRemoveVote,
@@ -36,20 +28,15 @@ const ParticipantCard = ({
 
                 {/* Información */}
                 <div>
-                    <h3
-                        className="text-xl font-semibold text-[var(--gold)]">
-                        {name}
-                    </h3>
+                    <h3 className="text-xl font-semibold text-[var(--gold)]">{full_name}</h3>
 
-                    <p className="mt-1 text-white/60">
-                        {grade}
-                    </p>
+                    <p className="mt-1 text-white/60"> {grade}° Grado</p>
 
                     <div className="mt-5 space-y-3">
                         <div className="flex items-center gap-2">
                             <Vote size={18} className="text-[var(--purple)]"
                             />
-                            <span className="font-medium"> {votes} votos</span>
+                            <span className="font-medium"> {total_votes} votos</span>
                         </div>
 
                         <div className="flex items-center gap-2">
@@ -57,7 +44,7 @@ const ParticipantCard = ({
                             />
 
                             <span className="font-medium">
-                                ${amount.toFixed(2)} recaudados
+                                ${total_amount.toFixed(2)} recaudados
                             </span>
                         </div>
                     </div>
