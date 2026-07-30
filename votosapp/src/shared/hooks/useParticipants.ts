@@ -24,7 +24,7 @@ export function useAddParticipant() {
     return useMutation({
         mutationFn: async (newParticipant: Omit<Participant, "id" | "total_votes" | "total_amount" | "created_at" | "active">) => {
             const { data, error } = await supabase.from("participants")
-                .insert([{ ...newParticipant, total_votes: 0, active: true }])
+                .insert([{ ...newParticipant, total_votes: 0, total_amount: 0, active: true }])
                 .select()
                 .single();
 

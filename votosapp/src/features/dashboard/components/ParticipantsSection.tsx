@@ -5,9 +5,12 @@ import type { Participant } from "../../../types/Participant";
 
 interface ParticipantsSectionProps {
     participants: Participant[];
-    onEditParticipant: (participant: Participant) => void;
-    onAddVote: (participant: Participant) => void;
-    onRemoveVote: (participant: Participant) => void;
+    onEditParticipant?: (participant: Participant) => void;
+    onAddVote?: (participant: Participant) => void;
+    onRemoveVote?: (participant: Participant) => void;
+    showExport?: boolean;
+    showAmount?: boolean;
+    showActions?: boolean;
 }
 
 const ParticipantsSection = ({
@@ -15,6 +18,9 @@ const ParticipantsSection = ({
     onEditParticipant,
     onAddVote,
     onRemoveVote,
+    showExport = false,
+    showAmount = false,
+    showActions = false,
 }: ParticipantsSectionProps) => {
 
     return (
@@ -28,33 +34,37 @@ const ParticipantsSection = ({
                     Participantes
                 </h2>
 
-                <div className="flex gap-3">
+                {showExport && (
+                    <div className="flex gap-3">
 
-                    <SecondaryButton className="flex items-center">
-                        <FileText size={18} />
-                        <span className="ml-2">PDF</span>
-                    </SecondaryButton>
+                        <SecondaryButton className="flex items-center">
+                            <FileText size={18} />
+                            <span className="ml-2">PDF</span>
+                        </SecondaryButton>
 
-                    <SecondaryButton className="flex items-center">
-                        <FileSpreadsheet size={18} />
-                        <span className="ml-2">Excel</span>
-                    </SecondaryButton>
+                        <SecondaryButton className="flex items-center">
+                            <FileSpreadsheet size={18} />
+                            <span className="ml-2">Excel</span>
+                        </SecondaryButton>
 
-                </div>
-                
+                    </div>
+                )}
+
             </div>
 
             {/* Lista */}
             <div className="space-y-5">
                 {participants.map((participant) => (
-                        <ParticipantCard
-                            key={participant.id}
-                            {...participant}
-                            onEdit={() => onEditParticipant(participant)}
-                            onAddVote={() => onAddVote(participant)}
-                            onRemoveVote={() => onRemoveVote(participant)}
-                        />
-                    ))}
+                    <ParticipantCard
+                        key={participant.id}
+                        {...participant}
+                        onEdit={onEditParticipant ? () => onEditParticipant(participant) : undefined}
+                        onAddVote={onAddVote ? () => onAddVote(participant) : undefined}
+                        onRemoveVote={onRemoveVote ? () => onRemoveVote(participant) : undefined}
+                        showAmount={showAmount}
+                        showActions={showActions}
+                    />
+                ))}
             </div>
 
         </section>

@@ -1,39 +1,42 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { createBrowserRouter, Navigate } from 'react-router-dom';
+import AdminLayout from '../layouts/AdminLayout';
+import PublicLayout from '../layouts/PublicLayout';
+import Dashboard from '../features/dashboard/pages/Dashboard';
+import Converter from '../features/converter/pages/Converter';
+import LoginPage from '../features/auth/pages/LoginPage';
+import { ProtectedRoute } from './ProtectedRoute';
+import PublicDashboard from '../features/dashboard/pages/PublicDashboard';
 
-import AdminLayout from "../layouts/AdminLayout";
-
-import Dashboard from "../features/dashboard/pages/Dashboard";
-import Converter from "../features/converter/pages/Converter";
-
-const AppRouter = () => {
-    return (
-        <BrowserRouter>
-
-        <Routes>
-
-            <Route element={<AdminLayout />}>
-
-            <Route
-                path="/"
-                element={<Navigate to="/dashboard" replace />}
-            />
-
-            <Route
-                path="/dashboard"
-                element={<Dashboard />}
-            />
-
-            <Route
-                path="/converter"
-                element={<Converter />}
-            />
-
-            </Route>
-
-        </Routes>
-
-        </BrowserRouter>
-    );
-};
-
-export default AppRouter;
+export const router = createBrowserRouter([
+    // Ruta pública (estudiantes/visitantes)
+    {
+        path: '/',
+        element: <PublicLayout />,
+        children: [
+            { index: true, element: <PublicDashboard /> }, // Ranking público
+            { path: 'converter', element: <Converter /> }, // Conversor accesible para todos
+        ],
+    },
+    // Ruta de login
+    {
+        path: '/login',
+        element: <LoginPage />,
+    },
+    // Rutas protegidas (solo admin)
+    {
+        path: '/',
+        element: (
+            <ProtectedRoute>
+                <AdminLayout />
+            </ProtectedRoute>
+        ),
+        children: [
+            { path: 'dashboard', element: <Dashboard /> },
+        ],
+    },
+    // Redirección por defecto
+    {
+        path: '*',
+        element: <Navigate to="/" replace />,
+    },
+]);
