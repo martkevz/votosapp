@@ -1,21 +1,25 @@
 import type { Participant } from "../../../types/Participant";
 import ParticipantActions from "./ParticipantActions";
-import { Vote, BadgeDollarSign,} from "lucide-react";
+import { Vote, BadgeDollarSign, } from "lucide-react";
 
 interface ParticipantCardProps extends Participant {
     onEdit?: () => void;
     onAddVote?: () => void;
     onRemoveVote?: () => void;
+    showAmount?: boolean;
+    showActions?: boolean;
 }
 
 const ParticipantCard = ({
     full_name,
-    grade,
+    grade_id,
     total_votes,
     total_amount,
     onEdit,
     onAddVote,
     onRemoveVote,
+    showAmount = false,
+    showActions = false,
 }: ParticipantCardProps) => {
 
     return (
@@ -30,33 +34,32 @@ const ParticipantCard = ({
                 <div>
                     <h3 className="text-xl font-semibold text-[var(--gold)]">{full_name}</h3>
 
-                    <p className="mt-1 text-white/60"> {grade}° Grado</p>
+                    <p className="mt-1 text-white/60"> {grade_id}° Grado</p>
 
                     <div className="mt-5 space-y-3">
                         <div className="flex items-center gap-2">
-                            <Vote size={18} className="text-[var(--purple)]"
-                            />
-                            <span className="font-medium"> {total_votes} votos</span>
+                            <Vote size={18} className="text-[var(--purple)]" />
+                            <span className="font-medium"> {total_votes} votos </span>
                         </div>
 
-                        <div className="flex items-center gap-2">
-                            <BadgeDollarSign size={18} className="text-[var(--teal)]"
-                            />
-
-                            <span className="font-medium">
-                                ${total_amount.toFixed(2)} recaudados
-                            </span>
-                        </div>
+                        {showAmount && (
+                            <div className="flex items-center gap-2">
+                                <BadgeDollarSign size={18} className="text-[var(--teal)]" />
+                                <span className="font-medium">${total_amount.toFixed(2)} recaudados</span>
+                            </div>
+                        )}
                     </div>
 
                 </div>
 
-                {/* Botones */}
-                <ParticipantActions
-                    onEdit={onEdit}
-                    onAddVote={onAddVote}
-                    onRemoveVote={onRemoveVote}
-                />
+                {/* Botones - solo si showActions es true */}
+                {showActions && (
+                    <ParticipantActions
+                        onEdit={onEdit}
+                        onAddVote={onAddVote}
+                        onRemoveVote={onRemoveVote}
+                    />
+                )}
             </div>
         </article>
     );

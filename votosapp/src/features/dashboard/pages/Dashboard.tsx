@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import PageContainer from "../../../shared/components/PageContainer";
 
@@ -9,26 +9,49 @@ import EditParticipantModal from "../components/EditParticipantModal";
 import ParticipantsSection from "../components/ParticipantsSection";
 import VoteModal from "../components/VoteModal";
 
-import { participants } from "../../../data/participants";
 import type { Participant } from "../../../types/Participant";
 import type { MovementType } from "../../../shared/constants/MovementType";
+import { useParticipants } from "../../../shared/hooks/useParticipants";
+import { Loader } from "lucide-react";
+import { supabase } from "../../../lib/supabase";
+import { useQueryClient } from "@tanstack/react-query";
 
 const Dashboard = () => {
 
+    const queryClient = useQueryClient();
+    const { data: participants, isLoading, error } = useParticipants();
+
     // Estado del modal
     const [isModalOpen, setIsModalOpen] = useState(false);
-
     const [selectedParticipant, setSelectedParticipant] = useState<Participant | null>(null);
     const [isEditOpen, setIsEditOpen] = useState(false);
-
     const [isVoteOpen, setIsVoteOpen] = useState(false);
-
     const [voteMode, setVoteMode] = useState<MovementType>("ADD");
 
-    const handleEditParticipant  = (participant: Participant) => {
+    useEffect(() => {
+        const channel = supabase
+            .channel('participants-changes')
+            .on(
+                'postgres_changes',
+                { event: '*', schema: 'public', table: 'participants' },
+                () => {
+                    queryClient.invalidateQueries({ queryKey: ['participants'] });
+                }
+            )
+            .subscribe();
+
+        return () => {
+            supabase.removeChannel(channel);
+        };
+    }, [queryClient]);
+
+    const handleEditParticipant = (participant: Participant) => {
         setSelectedParticipant(participant);
         setIsEditOpen(true);
     };
+
+    if (isLoading) return <Loader />;
+    if (error) return <div>Error: {error.message}</div>;
 
     const handleVote = (
         participant: Participant,
@@ -38,6 +61,9 @@ const Dashboard = () => {
         setVoteMode(mode);
         setIsVoteOpen(true);
     };
+
+    const totalVotes = participants?.reduce((sum, p) => sum + p.total_votes, 0) || 0;
+    const totalAmount = participants?.reduce((sum, p) => sum + p.total_amount, 0) || 0;
 
     return (
 
@@ -52,13 +78,13 @@ const Dashboard = () => {
                 <StatsCard
                     icon="🗳️"
                     title="Total de votos"
-                    value="245"
+                    value={totalVotes.toString()}
                 />
 
                 <StatsCard
                     icon="💰"
                     title="Total recaudado"
-                    value="$122.50"
+                    value={`$${totalAmount.toFixed(2)}`}
                 />
 
             </section>
@@ -80,15 +106,15 @@ const Dashboard = () => {
                 participant={selectedParticipant}
                 mode={voteMode}
             />
-            
+
             <ParticipantsSection
-                participants={participants}
-
+                participants={participants ?? []}
                 onEditParticipant={handleEditParticipant}
-
                 onAddVote={(participant) => handleVote(participant, "ADD")}
-
                 onRemoveVote={(participant) => handleVote(participant, "SUBTRACT")}
+                showExport={true}
+                showAmount={true}
+                showActions={true}
             />
 
         </PageContainer>
