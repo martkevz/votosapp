@@ -34,6 +34,7 @@ const PublicDashboard = () => {
 
     return (
         <PageContainer>
+
             <div className="mb-6 text-center">
                 <h1 className="text-3xl font-bold text-[var(--gold)]">
                     🏆 Votación Reina de la Escuela 2026
