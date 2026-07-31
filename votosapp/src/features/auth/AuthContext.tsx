@@ -33,7 +33,7 @@ export function AuthProvider({ children }: AuthProvidersProps) {
         });
 
         // Escuchamos cuando haya cambios de autenticación
-        const { data: listener } = supabase.auth.onAuthStateChange(async (event, session) => {
+        const { data: listener } = supabase.auth.onAuthStateChange(async (_event, session) => {
             setUser(session?.user ?? null);
             if (session?.user) {
                 await fetchProfile(session.user.id);

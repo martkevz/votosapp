@@ -34,7 +34,7 @@ const VoteModal = ({
 
     const { data: votePrice, isLoading: priceLoading } = useVotePrice();
     const addVote = useAddVote();
-    const { user, profile } = useAuth();
+    const { user } = useAuth();
 
     useEffect(() => {
         if (isOpen) {

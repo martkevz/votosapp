@@ -1,5 +1,3 @@
-import PrimaryButton from "../../../shared/components/buttons/PrimaryButton";
-import SecondaryButton from "../../../shared/components/buttons/SecondaryButton";
 import type { Participant } from "../../../types/Participant";
 import { GRADES, type Grade } from "../../../shared/constants/Grade";
 import { useState } from "react";
