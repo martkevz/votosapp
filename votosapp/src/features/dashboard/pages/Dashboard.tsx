@@ -8,6 +8,7 @@ import CreateParticipantModal from "../components/CreateParticipantModal";
 import EditParticipantModal from "../components/EditParticipantModal";
 import ParticipantsSection from "../components/ParticipantsSection";
 import VoteModal from "../components/VoteModal";
+import { exportToExcel, exportToPDF } from '../../../shared/utils/exportUtils';
 
 import type { Participant } from "../../../types/Participant";
 import type { MovementType } from "../../../shared/constants/MovementType";
@@ -65,6 +66,14 @@ const Dashboard = () => {
     const totalVotes = participants?.reduce((sum, p) => sum + p.total_votes, 0) || 0;
     const totalAmount = participants?.reduce((sum, p) => sum + p.total_amount, 0) || 0;
 
+    const handleExportPDF = () => {
+        if (participants) exportToPDF(participants);
+    };
+
+    const handleExportExcel = () => {
+        if (participants) exportToExcel(participants);
+    };
+
     return (
 
         <PageContainer>
@@ -115,6 +124,8 @@ const Dashboard = () => {
                 showExport={true}
                 showAmount={true}
                 showActions={true}
+                onExportPDF={handleExportPDF}
+                onExportExcel={handleExportExcel}
             />
 
         </PageContainer>

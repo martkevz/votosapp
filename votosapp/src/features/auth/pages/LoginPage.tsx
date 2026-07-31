@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 import { Loader } from 'lucide-react';
 
@@ -88,6 +88,13 @@ const LoginPage = () => {
                     >
                         {loading ? <Loader className="mx-auto animate-spin" /> : 'Ingresar'}
                     </button>
+
+                    <Link
+                        to="/"
+                        className="block w-full rounded-lg bg-red-600 py-3 text-center font-medium text-white transition shadow-[0_0_25px_rgba(220,38,38,0.5)] hover:bg-red-500 hover:shadow-[0_0_40px_rgba(220,38,38,0.7)]"
+                    >
+                        Cancelar
+                    </Link>
                 </form>
             </div>
         </div>

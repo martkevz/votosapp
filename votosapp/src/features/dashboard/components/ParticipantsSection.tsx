@@ -11,6 +11,8 @@ interface ParticipantsSectionProps {
     showExport?: boolean;
     showAmount?: boolean;
     showActions?: boolean;
+    onExportPDF?: () => void;
+    onExportExcel?: () => void;
 }
 
 const ParticipantsSection = ({
@@ -21,6 +23,8 @@ const ParticipantsSection = ({
     showExport = false,
     showAmount = false,
     showActions = false,
+    onExportPDF,
+    onExportExcel,
 }: ParticipantsSectionProps) => {
 
     return (
@@ -37,12 +41,18 @@ const ParticipantsSection = ({
                 {showExport && (
                     <div className="flex gap-3">
 
-                        <SecondaryButton className="flex items-center">
+                        <SecondaryButton
+                            className="flex items-center"
+                            onClick={onExportPDF}
+                        >
                             <FileText size={18} />
                             <span className="ml-2">PDF</span>
                         </SecondaryButton>
 
-                        <SecondaryButton className="flex items-center">
+                        <SecondaryButton
+                            className="flex items-center"
+                            onClick={onExportExcel}
+                        >
                             <FileSpreadsheet size={18} />
                             <span className="ml-2">Excel</span>
                         </SecondaryButton>
