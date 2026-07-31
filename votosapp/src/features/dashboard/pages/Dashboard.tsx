@@ -108,7 +108,7 @@ const Dashboard = () => {
             />
 
             <ParticipantsSection
-                participants={participants}
+                participants={participants ?? []}
                 onEditParticipant={handleEditParticipant}
                 onAddVote={(participant) => handleVote(participant, "ADD")}
                 onRemoveVote={(participant) => handleVote(participant, "SUBTRACT")}

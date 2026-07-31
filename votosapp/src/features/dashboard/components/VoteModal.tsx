@@ -49,10 +49,11 @@ const VoteModal = ({
     const votes = inputMode === "votes" ? quantity : Math.round(quantity / price);
     const total = inputMode === "money" ? quantity : votes * price;
 
-    const exceedsVotes =
-        mode === "SUBTRACT" &&
+    const exceedsVotes = Boolean(
         participant &&
-        votes > (participant.total_votes || 0);
+        mode === "SUBTRACT" &&
+        votes > participant.total_votes
+    );
 
     const handleConfirm = async () => {
         if (!participant || !user) return;

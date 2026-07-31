@@ -15,7 +15,7 @@ const DashboardHeader = ({ onCreateParticipant }: DashboardHeaderProps) => {
                     Panel Principal
                 </h2>
 
-                <p className="mt-1 text-sm text-white/70">
+                <p className="mt-2 text-white/70">
                     Administra participantes y registra votos.
                 </p>
 
