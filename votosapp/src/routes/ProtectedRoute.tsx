@@ -16,7 +16,7 @@ export const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
 
     if (!user || !isAdmin) {
         // Redirige al login si no está autenticado o no es admin
-        return <Navigate to="/login" replace />;
+        return <Navigate to="/" replace />;
     }
 
     return children;
