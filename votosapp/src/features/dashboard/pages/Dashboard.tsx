@@ -8,12 +8,13 @@ import CreateParticipantModal from "../components/CreateParticipantModal";
 import EditParticipantModal from "../components/EditParticipantModal";
 import ParticipantsSection from "../components/ParticipantsSection";
 import VoteModal from "../components/VoteModal";
+import DeleteParticipantModal from "../components/DeleteParticipantModal";
 import { exportToExcel, exportToPDF } from '../../../shared/utils/exportUtils';
 
 import type { Participant } from "../../../types/Participant";
 import type { MovementType } from "../../../shared/constants/MovementType";
 import { useParticipants } from "../../../shared/hooks/useParticipants";
-import { Loader } from "lucide-react";
+import { Loader, Vote, HandCoins } from "lucide-react";
 import { supabase } from "../../../lib/supabase";
 import { useQueryClient } from "@tanstack/react-query";
 
@@ -26,6 +27,7 @@ const Dashboard = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedParticipant, setSelectedParticipant] = useState<Participant | null>(null);
     const [isEditOpen, setIsEditOpen] = useState(false);
+    const [isDeleteOpen, setIsDeleteOpen] = useState(false);
     const [isVoteOpen, setIsVoteOpen] = useState(false);
     const [voteMode, setVoteMode] = useState<MovementType>("ADD");
 
@@ -63,6 +65,11 @@ const Dashboard = () => {
         setIsVoteOpen(true);
     };
 
+    const handleDelete = (participant: Participant) => {
+        setSelectedParticipant(participant);
+        setIsDeleteOpen(true);
+    }
+
     const totalVotes = participants?.reduce((sum, p) => sum + p.total_votes, 0) || 0;
     const totalAmount = participants?.reduce((sum, p) => sum + p.total_amount, 0) || 0;
 
@@ -85,13 +92,13 @@ const Dashboard = () => {
             <section className="mb-10 grid grid-cols-1 gap-6 md:grid-cols-2">
 
                 <StatsCard
-                    icon="🗳️"
+                    icon={<Vote size={36} />}
                     title="Total de votos"
                     value={totalVotes.toString()}
                 />
 
                 <StatsCard
-                    icon="💰"
+                    icon={<HandCoins size={36} />}
                     title="Total recaudado"
                     value={`$${totalAmount.toFixed(2)}`}
                 />
@@ -116,11 +123,18 @@ const Dashboard = () => {
                 mode={voteMode}
             />
 
+            <DeleteParticipantModal
+                isOpen={isDeleteOpen}
+                onClose={() => setIsDeleteOpen(false)}
+                participant={selectedParticipant}
+            />
+
             <ParticipantsSection
                 participants={participants ?? []}
                 onEditParticipant={handleEditParticipant}
                 onAddVote={(participant) => handleVote(participant, "ADD")}
                 onRemoveVote={(participant) => handleVote(participant, "SUBTRACT")}
+                onDelete={handleDelete}
                 showExport={true}
                 showAmount={true}
                 showActions={true}

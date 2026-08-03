@@ -1,11 +1,12 @@
 import type { Participant } from "../../../types/Participant";
 import ParticipantActions from "./ParticipantActions";
-import { Vote, BadgeDollarSign, } from "lucide-react";
+import { Vote, BadgeDollarSign } from "lucide-react";
 
 interface ParticipantCardProps extends Participant {
     onEdit?: () => void;
     onAddVote?: () => void;
     onRemoveVote?: () => void;
+    onDelete?: () => void;
     showAmount?: boolean;
     showActions?: boolean;
 }
@@ -18,6 +19,7 @@ const ParticipantCard = ({
     onEdit,
     onAddVote,
     onRemoveVote,
+    onDelete,
     showAmount = false,
     showActions = false,
 }: ParticipantCardProps) => {
@@ -34,7 +36,7 @@ const ParticipantCard = ({
                 <div>
                     <h3 className="text-xl font-semibold text-[var(--gold)]">{full_name}</h3>
 
-                    <p className="mt-1 text-white/60"> {grade_id}° Grado</p>
+                    <p className="mt-1 text-white/60"> {grade_id}°</p>
 
                     <div className="mt-5 space-y-3">
                         <div className="flex items-center gap-2">
@@ -58,6 +60,7 @@ const ParticipantCard = ({
                         onEdit={onEdit}
                         onAddVote={onAddVote}
                         onRemoveVote={onRemoveVote}
+                        onDelete={onDelete}
                     />
                 )}
             </div>

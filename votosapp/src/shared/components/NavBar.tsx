@@ -22,8 +22,17 @@ const Navbar = () => {
             </h1>
 
             <nav className="flex w-full max-w-6xl rounded-full border border-white/10 bg-white/5 p-2 backdrop-blur-xl">
-                <NavButton to="/dashboard" label="Panel Principal" />
+
+                {/**Panel público con información resumida**/}
+                <NavButton to="/" label="Panel General" />
+
+                {/* Solo admin puede acceder a panel principal*/}
+                {user && (
+                    <NavButton to="/dashboard" label="Panel Principal" />
+                )}
+
                 <NavButton to="/converter" label="Herramientas" />
+
 
                 {/* Botón de autenticación según estado */}
                 {user && isAdmin ? (
