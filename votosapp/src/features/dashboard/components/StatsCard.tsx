@@ -1,7 +1,9 @@
+import type { ReactNode } from "react";
+
 interface StatsCardProps {
     title: string;
     value: string;
-    icon: string;
+    icon: ReactNode;
 }
 
 const StatsCard = ({ title, value, icon }: StatsCardProps) => {

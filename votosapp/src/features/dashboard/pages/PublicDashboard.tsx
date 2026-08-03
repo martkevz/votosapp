@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "../../../lib/supabase";
 import { useParticipants } from "../../../shared/hooks/useParticipants";
-import { Loader } from "lucide-react";
+import { Loader, Trophy } from "lucide-react";
 import PageContainer from "../../../shared/components/PageContainer";
 import ParticipantsSection from "../components/ParticipantsSection";
 
@@ -36,11 +36,12 @@ const PublicDashboard = () => {
         <PageContainer>
 
             <div className="mb-6 text-center">
-                <h1 className="text-3xl font-bold text-[var(--gold)]">
-                    🏆 Votación Reina de la Escuela 2026
+                <h1 className="flex items-center justify-center gap-3 text-3xl font-bold text-[var(--gold)]">
+                    <Trophy size={36} />
+                    <span>Votación Reina de la Escuela 2026</span>
                 </h1>
                 <p className="mt-2 text-white/60">
-                    Apoya a tu candidata favorita comprando votos en la tienda escolar.
+                    Apoya a tu candidata/o favorita/o comprando votos.
                 </p>
             </div>
 
