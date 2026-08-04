@@ -132,59 +132,59 @@ votosapp/
 
 ## Inicio de sesión
 
-![Login](docs/login.png)
+![Login](docs/login.PNG)
 
 ---
 
 ## Vista pública
 
-![Vista pública](docs/public-dashboard.png)
+![Vista pública](docs/public-dashboard.PNG)
 
 ---
 
 ## Dashboard administrativo
 
-![Dashboard](docs/dashboard.png)
+![Dashboard](docs/dashboard.PNG)
 
 ---
 
 ## Gestión de participantes (CRUD)
 
-![CRUD](docs/create-participant.png)
-![CRUD](docs/edit-participant.png)
-![CRUD](docs/delete-participant.png)
+![CRUD](docs/create-participant.PNG)
+![CRUD](docs/edit-participant.PNG)
+![CRUD](docs/delete-participant.PNG)
 
 ---
 
 ## Registro de votos
 
-![Registrar votos](docs/add-votes-money.png)
-![Registrar votos](docs/add-votes.png)
+![Registrar votos](docs/add-votes-money.PNG)
+![Registrar votos](docs/add-votes.PNG)
 
 ---
 
 ## Eliminación de votos
 
-![Restar votos](docs/remove-votes-money.png)
-![Restar votos](docs/remove-votes.png)
+![Restar votos](docs/remove-votes-money.PNG)
+![Restar votos](docs/remove-votes.PNG)
 
 ---
 
 ## Calculadora de conversión
 
-![Conversor](docs/converter.png)
+![Conversor](docs/converter.PNG)
 
 ---
 
 ## Exportación a PDF
 
-![PDF](docs/pdf.png)
+![PDF](docs/pdf.PNG)
 
 ---
 
 ## Exportación a Excel
 
-![Excel](docs/excel.png)
+![Excel](docs/excel.PNG)
 
 ---
 
