@@ -128,7 +128,7 @@ votosapp/
 
 ---
 
-# Capturas de pantalla
+# Capturas de pantalla del Sistema
 
 ## Inicio de sesión
 
@@ -150,18 +150,22 @@ votosapp/
 
 ## Gestión de participantes (CRUD)
 
-![CRUD](docs/crud.png)
+![CRUD](docs/create-participant.png)
+![CRUD](docs/edit-participant.png)
+![CRUD](docs/delete-participant.png)
 
 ---
 
 ## Registro de votos
 
+![Registrar votos](docs/add-votes-money.png)
 ![Registrar votos](docs/add-votes.png)
 
 ---
 
 ## Eliminación de votos
 
+![Restar votos](docs/remove-votes-money.png)
 ![Restar votos](docs/remove-votes.png)
 
 ---
@@ -288,9 +292,7 @@ Este script contiene:
 
 Puede consultarse en:
 
-```text
-database.sql
-```
+- [databaseVotosApp.sql](./databaseVotosApp.sql)
 
 ---
 
@@ -330,12 +332,10 @@ Aplicación desplegada en **Netlify**.
 
 ---
 
-# Autores
+## Autores
 
-| Autor | Contribución |
-|--------|--------------|
-| **Jennifer Pleitez** | Desarrollo Frontend con React, diseño UI/UX, Dashboard, Vista Pública, Conversor de votos, Componentes reutilizables, Modales, Integración visual y experiencia de usuario. |
-| **Kevin Martínez** | Desarrollo Backend con Supabase, diseño de base de datos PostgreSQL, autenticación, integración con React Query, actualización en tiempo real, exportación a PDF y Excel, lógica de negocio y funcionalidades administrativas. |
+- **Jennifer Pleitez**
+- **Kevin Martínez**
 
 ---
 
